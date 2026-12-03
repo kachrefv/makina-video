@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+dist-electron
+release
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
