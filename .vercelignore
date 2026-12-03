@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+dist-electron
+release
+electron
+resources
+scripts
+.git
+.electron-build-stash
+*.tsbuildinfo
