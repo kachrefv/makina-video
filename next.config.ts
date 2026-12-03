@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
+const isElectron = process.env.MAKINA_ELECTRON === "1";
+
 const nextConfig: NextConfig = {
-  output: "export",
-  trailingSlash: true,
+  ...(isElectron ? { output: "export", trailingSlash: true } : {}),
   images: { unoptimized: true },
   devIndicators: false,
 };

@@ -17,11 +17,14 @@
   "main": "dist-electron/main.js",
   "scripts": {
     "dev": "concurrently -k -n next,electron \"next dev -p 3070\" \"bun run dev:electron\"",
+    "dev:web": "next dev -p 3070",
     "dev:electron": "node scripts/build-electron.mjs && wait-on http://localhost:3070 && cross-env VIDEO_DEV_URL=http://localhost:3070 electron .",
-    "build:web": "next build",
+    "build": "next build",
+    "start": "next start -p 3070",
+    "build:web": "node scripts/build-web-electron.mjs",
     "build:electron": "node scripts/build-electron.mjs",
-    "build": "bun run build:web && bun run build:electron",
-    "dist": "bun run build && electron-builder --win",
+    "build:desktop": "bun run build:web && bun run build:electron",
+    "dist": "bun run build:desktop && electron-builder --win",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
